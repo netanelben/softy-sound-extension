@@ -252,6 +252,6 @@
     raf = requestAnimationFrame(loop);
   }
 
-  window.addEventListener("resize", () => draw(playing));
-  draw(false);
+  // Redraw whenever the canvas gets laid out or resized (including tabs opened in the background).
+  new ResizeObserver(() => { if (!playing) draw(false); }).observe(canvas);
 })();
