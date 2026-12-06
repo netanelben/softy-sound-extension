@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Softy Sound</title>
+  <meta name="description" content="Softy Sound collects no personal data. It only stores your sound settings in your own browser.">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon32.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .doc { max-width: 720px; margin: 0 auto; padding: 24px 24px 64px; }
+    .doc h1 { font-size: 40px; margin-bottom: 8px; }
+    .doc h2 { font-size: 24px; margin: 32px 0 8px; }
+    .doc .updated { color: var(--muted); margin-top: 0; }
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <a class="logo" href="./"><img src="icons/icon48.png" alt="" width="28" height="28"> Softy Sound</a>
+    <div class="links"><a href="./">Home</a></div>
+  </nav>
+  <main class="doc">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: December 6, 2026</p>
+
+    <p>Softy Sound does not collect, send or sell any personal data.</p>
+
+    <h2>What the extension stores</h2>
+    <p>Only your sound settings: whether filtering is on, which mode you picked and how strong it is, saved per website name (for example <code>www.youtube.com</code>). They are kept with Chrome's <code>storage</code> API in your own browser and never leave your device.</p>
+
+    <h2>What it does on web pages</h2>
+    <p>On pages where you turn it on, the extension routes the page's video and audio through your browser's built-in audio engine to change how it sounds. The audio is processed live on your computer. It is never recorded, saved or uploaded.</p>
+
+    <h2>Network access</h2>
+    <p>The extension makes no network requests. It has no analytics, no tracking and no ads.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><b>storage</b>: to remember your settings.</li>
+      <li><b>Access to websites</b>: so it can filter the audio of the sites you choose. It does nothing on a site until you switch it on there.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Questions? Open an issue on <a href="https://github.com/netanelben/softy-sound-extension/issues">GitHub</a>.</p>
+  </main>
+</body>
+</html>

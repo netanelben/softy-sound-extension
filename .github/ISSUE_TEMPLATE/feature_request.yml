@@ -1,0 +1,22 @@
+name: Idea or feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem?
+      description: Describe what you were listening to and what bothered you.
+      placeholder: "Podcasts with two speakers: one is much louder than the other."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could Softy Sound help? Any solution is welcome, rough is fine.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Links, examples, screenshots.

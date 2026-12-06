@@ -1,0 +1,116 @@
+<!doctype html>
+<!--
+  Audio tests for the filter chain in extension/src/presets.js.
+  Renders noise through each mode with an OfflineAudioContext and checks the result.
+  Run with tools/test.sh (headless Chrome), or open this file in Chrome to see a report.
+-->
+<meta charset="utf-8">
+<title>Softy Sound filter tests</title>
+<pre id="out">running…</pre>
+<script src="../extension/src/presets.js"></script>
+<script>
+const SR = 44100;
+const BANDS = [150, 1000, 2500, 5500, 8000];
+
+// Deterministic noise so results don't flicker between runs.
+function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296) * 2 - 1; }
+
+function noise(ac, len, segments) {
+  const b = ac.createBuffer(1, len, SR), d = b.getChannelData(0), r = rng(42);
+  let i = 0;
+  for (const [sec, db] of segments) {
+    const gain = Math.pow(10, db / 20) * 1.7, end = Math.min(len, i + Math.round(sec * SR));
+    for (; i < end; i++) d[i] = r() * gain;
+  }
+  return b;
+}
+
+async function render(settings, segments) {
+  const len = SR * segments.reduce((s, [sec]) => s + sec, 0);
+  const ac = new OfflineAudioContext(1, len, SR);
+  const src = ac.createBufferSource();
+  src.buffer = noise(ac, len, segments);
+  const chain = SOFTY.createChain(ac, src, ac.destination);
+  SOFTY.applySettings(chain, settings, 0, true);
+  src.start();
+  return ac.startRendering();
+}
+
+async function bandDb(buf, f) {
+  const ac = new OfflineAudioContext(1, buf.length, SR);
+  const s = ac.createBufferSource(); s.buffer = buf;
+  const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = 2;
+  s.connect(bp).connect(ac.destination); s.start();
+  const r = await ac.startRendering();
+  return rmsDb(r.getChannelData(0), Math.floor(SR * 0.5), r.length);
+}
+
+function rmsDb(d, a, b) { let s = 0; for (let i = a; i < b; i++) s += d[i] * d[i]; return 10 * Math.log10(s / (b - a) + 1e-12); }
+function peak(d) { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); return m; }
+
+async function tone(settings) {
+  const buf = await render(settings, [[2, -18]]);
+  const out = {};
+  for (const f of BANDS) out[f] = await bandDb(buf, f);
+  return out;
+}
+
+const results = [];
+function check(name, ok, detail) { results.push({ name, ok, detail }); }
+
+(async () => {
+  const on = (mode, strength = 60) => ({ enabled: true, mode, strength });
+  const ref = await tone({ enabled: false, mode: "soft", strength: 60 });
+  const rel = async (s) => { const t = await tone(s); const o = {}; for (const f of BANDS) o[f] = t[f] - ref[f]; return o; };
+  const fmt = (o) => BANDS.map((f) => `${f}Hz ${o[f].toFixed(1)}`).join(", ");
+
+  // Off must leave the sound alone.
+  const zero = await rel({ enabled: false, mode: "calm", strength: 100 });
+  check("off is transparent", BANDS.every((f) => Math.abs(zero[f]) < 0.3), fmt(zero));
+
+  // Strength 0 is (nearly) neutral apart from the safety limiter.
+  const s0 = await rel(on("soft", 0));
+  const s0spread = Math.max(...BANDS.map((f) => s0[f])) - Math.min(...BANDS.map((f) => s0[f]));
+  check("strength 0 keeps the tone flat", s0spread < 1.5, fmt(s0));
+
+  // Soft: highs come down relative to the middle.
+  const soft = await rel(on("soft"));
+  check("soft tames highs", soft[8000] - soft[1000] <= -4, fmt(soft));
+
+  // Stronger soft = more high cut.
+  const soft100 = await rel(on("soft", 100));
+  check("strength scales the effect", soft100[8000] - soft100[1000] < soft[8000] - soft[1000], fmt(soft100));
+
+  // Clear: voice range sits above the harsh range.
+  const clear = await rel(on("clear"));
+  check("clear favors voice over harshness", clear[2500] - clear[8000] >= 2.5, fmt(clear));
+  check("clear cuts rumble/mud vs voice", clear[2500] - clear[150] >= -1, fmt(clear));
+
+  // Calm: the jump between quiet and loud parts shrinks; nothing clips.
+  const jumps = [[1, -36], [1, -2], [1, -36], [1, -2]];
+  const gap = async (s) => {
+    const d = (await render(s, jumps)).getChannelData(0);
+    return { gap: rmsDb(d, 3.3 * SR | 0, 3.9 * SR | 0) - rmsDb(d, 2.3 * SR | 0, 2.9 * SR | 0), peak: peak(d) };
+  };
+  const g0 = await gap({ enabled: false, mode: "calm", strength: 60 });
+  const gc = await gap(on("calm"));
+  check("calm narrows loud/quiet jumps by 8 dB+", g0.gap - gc.gap >= 8, `off ${g0.gap.toFixed(1)} dB → calm ${gc.gap.toFixed(1)} dB`);
+
+  for (const mode of Object.keys(SOFTY.MODES)) {
+    const r = await gap(on(mode, 100));
+    check(`${mode} at 100% never clips`, r.peak <= 1.05, `peak ${r.peak.toFixed(2)} (unfiltered ${g0.peak.toFixed(2)})`);
+  }
+
+  // Calm should not make normal material much louder (no volume jump when switching).
+  const calmTone = await rel(on("calm"));
+  check("calm doesn't jump the volume of normal audio", calmTone[1000] < 8, fmt(calmTone));
+
+  const failed = results.filter((r) => !r.ok);
+  const lines = results.map((r) => `${r.ok ? "ok  " : "FAIL"}  ${r.name}  —  ${r.detail}`);
+  lines.push("", failed.length ? `RESULT: FAIL (${failed.length} of ${results.length})` : `RESULT: PASS (${results.length} checks)`);
+  document.getElementById("out").textContent = lines.join("\n");
+  document.title = failed.length ? "FAIL" : "PASS";
+})().catch((e) => {
+  document.getElementById("out").textContent = "RESULT: ERROR\n" + e.stack;
+});
+</script>

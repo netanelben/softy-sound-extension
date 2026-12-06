@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Softy Sound</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="" width="28" height="28">
+      <div>
+        <h1>Softy Sound</h1>
+        <p id="host" class="host">…</p>
+      </div>
+    </div>
+    <label class="switch" title="Turn filtering on or off for this site">
+      <input type="checkbox" id="enabled">
+      <span class="track"><span class="thumb"></span></span>
+      <span class="sr">On/Off</span>
+    </label>
+  </header>
+
+  <main id="main">
+    <div class="modes" role="radiogroup" aria-label="Sound filter">
+
+      <button class="mode" data-mode="soft" role="radio" aria-checked="false">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="softSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe3d6"/>
+              <stop offset="1" stop-color="#ffc7d4"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="80" rx="14" fill="url(#softSky)"/>
+          <circle cx="92" cy="22" r="9" fill="#fff3e6"/>
+          <!-- cloud -->
+          <g fill="#fff">
+            <circle cx="40" cy="38" r="13"/>
+            <circle cx="56" cy="31" r="16"/>
+            <circle cx="72" cy="38" r="12"/>
+            <rect x="28" y="38" width="56" height="13" rx="6.5"/>
+          </g>
+          <!-- gentle wave -->
+          <path d="M8 64 C 22 58, 30 58, 44 64 S 66 70, 80 64 S 102 58, 112 64"
+                fill="none" stroke="#e5848f" stroke-width="3" stroke-linecap="round"/>
+          <!-- feather -->
+          <g transform="translate(92 54) rotate(-35)">
+            <path d="M0 -14 C 7 -8, 7 6, 0 14 C -7 6, -7 -8, 0 -14 Z" fill="#fff" opacity=".9"/>
+            <path d="M0 -12 L0 16" stroke="#e5848f" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="name">Soft</span>
+        <span class="blurb">Warm &amp; gentle</span>
+      </button>
+
+      <button class="mode" data-mode="clear" role="radio" aria-checked="false">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="clearSky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d9f3ff"/>
+              <stop offset="1" stop-color="#c3ece4"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="80" rx="14" fill="url(#clearSky)"/>
+          <!-- speech bubble -->
+          <path d="M22 16 H86 A10 10 0 0 1 96 26 V50 A10 10 0 0 1 86 60 H50 L38 70 L40 60 H22 A10 10 0 0 1 12 50 V26 A10 10 0 0 1 22 16 Z"
+                fill="#fff"/>
+          <!-- voice bars -->
+          <g stroke="#2a9d9a" stroke-width="4" stroke-linecap="round">
+            <line x1="30" y1="34" x2="30" y2="42"/>
+            <line x1="39" y1="28" x2="39" y2="48"/>
+            <line x1="48" y1="24" x2="48" y2="52"/>
+            <line x1="57" y1="30" x2="57" y2="46"/>
+            <line x1="66" y1="26" x2="66" y2="50"/>
+            <line x1="75" y1="33" x2="75" y2="43"/>
+          </g>
+          <!-- sparkle -->
+          <path d="M104 14 L106.5 21.5 L114 24 L106.5 26.5 L104 34 L101.5 26.5 L94 24 L101.5 21.5 Z" fill="#ffd36e"/>
+          <circle cx="108" cy="58" r="3" fill="#fff"/>
+        </svg>
+        <span class="name">Clear</span>
+        <span class="blurb">Voices up front</span>
+      </button>
+
+      <button class="mode" data-mode="calm" role="radio" aria-checked="false">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="calmSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e3defd"/>
+              <stop offset="1" stop-color="#cfd8fb"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="80" rx="14" fill="url(#calmSky)"/>
+          <!-- moon -->
+          <circle cx="86" cy="22" r="11" fill="#fff"/>
+          <circle cx="92" cy="18" r="10" fill="#e3defd"/>
+          <circle cx="30" cy="16" r="1.6" fill="#fff"/>
+          <circle cx="48" cy="11" r="1.2" fill="#fff"/>
+          <circle cx="62" cy="22" r="1.4" fill="#fff"/>
+          <!-- spiky wave settling into a calm one -->
+          <path d="M8 50 L13 36 L18 62 L23 40 L28 58 L33 46 L38 54 C 46 48, 52 48, 60 52 S 76 56, 86 52 S 104 48, 112 51"
+                fill="none" stroke="#7266c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 68 C 30 64, 50 70, 70 67 S 100 64, 112 67" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <span class="name">Calm</span>
+        <span class="blurb">Even volume</span>
+      </button>
+
+    </div>
+
+    <p id="desc" class="desc"></p>
+
+    <div class="strength">
+      <div class="strength-head">
+        <label for="strength">Strength</label>
+        <output id="strengthOut">60%</output>
+      </div>
+      <input type="range" id="strength" min="0" max="100" step="5" value="60">
+      <div class="ends"><span>Gentle</span><span>Strong</span></div>
+    </div>
+
+    <footer>
+      <span class="saved">Saved for this site</span>
+      <button id="makeDefault" class="link">Use for new sites</button>
+    </footer>
+  </main>
+
+  <div id="unavailable" class="unavailable" hidden>
+    <p><strong>Not available on this page.</strong></p>
+    <p>Browser pages and the Chrome Web Store can't be changed. If this is a normal website, reload it and try again.</p>
+  </div>
+
+  <script src="../src/presets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

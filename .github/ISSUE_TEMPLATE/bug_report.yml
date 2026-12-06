@@ -1,0 +1,51 @@
+name: Bug report
+description: Something sounds wrong or doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! The more specific you are, the faster we can fix it.
+  - type: input
+    id: site
+    attributes:
+      label: Website / page
+      description: Where did it happen? A link to the exact video helps a lot.
+      placeholder: https://www.youtube.com/watch?v=...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Soft, Clear, Calm, "Doesn't matter / all of them", "Popup or other (not sound)"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "With Calm at 80%, the video went silent instead of quieter."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Turn on Softy Sound, pick ...
+        3. ...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: Find it at chrome://version
+      placeholder: Chrome 142 on macOS
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Softy Sound version
+      description: Shown on the extension card at chrome://extensions
+      placeholder: 1.0.0
