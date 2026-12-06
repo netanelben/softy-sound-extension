@@ -25,21 +25,27 @@ if (!chrome) {
 const profile = mkdtempSync(join(tmpdir(), "softy-test-"));
 const proc = spawn(chrome, [
   "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
-  "--allow-file-access-from-files", "--remote-debugging-port=0",
+  "--disable-dev-shm-usage", "--allow-file-access-from-files", "--remote-debugging-port=0",
   `--user-data-dir=${profile}`, "about:blank"
-], { stdio: "ignore" });
+], { stdio: ["ignore", "ignore", "pipe"] });
+
+// Chrome announces its debugging port on stderr ("DevTools listening on ws://…").
+let stderr = "";
+proc.stderr.on("data", (d) => { stderr += d; });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let exitCode = 1;
 
 try {
-  // Chrome writes the port it picked to DevToolsActivePort.
   let port;
-  for (let i = 0; i < 100 && !port; i++) {
+  for (let i = 0; i < 300 && !port; i++) { // up to 30 s on slow CI machines
     await sleep(100);
-    try { port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch {}
+    port = stderr.match(/DevTools listening on ws:\/\/[^:]+:(\d+)\//)?.[1];
+    if (!port) {
+      try { port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch {}
+    }
   }
-  if (!port) throw new Error("Chrome did not start");
+  if (!port) throw new Error("Chrome did not start. Chrome said:\n" + stderr.slice(-2000));
 
   const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const ws = new WebSocket(pages.find((p) => p.type === "page").webSocketDebuggerUrl);
@@ -72,7 +78,7 @@ try {
   console.error(e);
 } finally {
   proc.kill();
-  await sleep(200);
-  rmSync(profile, { recursive: true, force: true });
+  await sleep(500);
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
   process.exit(exitCode);
 }
