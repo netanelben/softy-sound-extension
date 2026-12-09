@@ -3,21 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Softy Sound — gentle audio for Chrome</title>
-  <meta name="description" content="Softy Sound is a free Chrome extension that makes harsh, tinny or uneven audio on YouTube and other sites softer and comfortable to hear. Three simple modes: Soft, Clear and Calm.">
+  <title>Softy Sound — Fix Harsh, Tinny YouTube Audio | Free Chrome Extension</title>
+  <meta name="description" content="Softy Sound is a free Chrome extension that softens harsh, tinny or shrill audio and evens out sudden loud jumps on YouTube and other sites. Three one-click modes: Soft, Clear and Calm. No tracking.">
+  <meta name="keywords" content="chrome extension, harsh audio, tinny sound, youtube audio, sound equalizer, audio compressor, volume normalizer, ear fatigue, hyperacusis, misophonia, sibilance">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Softy Sound contributors">
   <meta name="theme-color" content="#f4a3a8">
   <link rel="canonical" href="https://netanelben.github.io/softy-sound-extension/">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="icons/icon128.png">
   <link rel="apple-touch-icon" href="icons/icon128.png">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Softy Sound">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Softy Sound — gentle audio for Chrome">
-  <meta property="og:description" content="Make harsh, tinny or uneven audio on YouTube and other sites comfortable to hear. Three modes: Soft, Clear, Calm.">
+  <meta property="og:description" content="Make harsh, tinny or uneven audio on YouTube and other sites comfortable to hear. Three modes: Soft, Clear, Calm. Free on the Chrome Web Store.">
   <meta property="og:url" content="https://netanelben.github.io/softy-sound-extension/">
   <meta property="og:image" content="https://netanelben.github.io/softy-sound-extension/images/social.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The Softy Sound popup with three modes, Soft, Clear and Calm, and a strength slider.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Softy Sound — gentle audio for Chrome">
+  <meta name="twitter:description" content="Soften harsh, tinny or uneven audio on YouTube and other sites. Free Chrome extension with three modes: Soft, Clear, Calm.">
+  <meta name="twitter:image" content="https://netanelben.github.io/softy-sound-extension/images/social.png">
+  <meta name="twitter:image:alt" content="The Softy Sound popup with three modes, Soft, Clear and Calm, and a strength slider.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://netanelben.github.io/softy-sound-extension/#website",
+        "url": "https://netanelben.github.io/softy-sound-extension/",
+        "name": "Softy Sound",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://netanelben.github.io/softy-sound-extension/#app",
+        "name": "Softy Sound",
+        "description": "A free Chrome extension that softens harsh, tinny or uneven audio on YouTube and other sites, with three modes: Soft, Clear and Calm.",
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "Audio",
+        "operatingSystem": "Chrome, Edge, Brave, Opera",
+        "browserRequirements": "Requires Google Chrome or another Chromium-based browser",
+        "softwareVersion": "1.0.0",
+        "url": "https://netanelben.github.io/softy-sound-extension/",
+        "installUrl": "https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn",
+        "downloadUrl": "https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn",
+        "image": "https://netanelben.github.io/softy-sound-extension/images/social.png",
+        "screenshot": [
+          "https://netanelben.github.io/softy-sound-extension/images/popup-soft-light.png",
+          "https://netanelben.github.io/softy-sound-extension/images/popup-clear-light.png",
+          "https://netanelben.github.io/softy-sound-extension/images/popup-calm-dark.png"
+        ],
+        "featureList": ["Soft mode: tames sharp, tinny highs", "Clear mode: puts voices up front", "Calm mode: evens out sudden loud jumps", "Strength slider", "Remembers settings per site", "No data collection"],
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/netanelben/softy-sound-extension",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "sameAs": ["https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn", "https://github.com/netanelben/softy-sound-extension"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://netanelben.github.io/softy-sound-extension/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can it fix audio that is already distorted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Partly. It can't rebuild what was lost when a video was recorded or compressed badly, but it takes the edge off: harsh frequencies are turned down, hiss is softened, and new crackling from loud peaks is prevented."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which sites does it work on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any site that plays sound through a normal video or audio player — YouTube, Vimeo, Twitch clips, news sites and most podcast players. Copy-protected services like Netflix and Spotify don't allow extensions to touch their audio, so Softy Sound leaves them alone instead of muting them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it collect any data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It only stores your chosen settings for each site, in your own browser. Nothing is sent anywhere. See the privacy policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it slow down my browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It uses the browser's built-in audio engine, and it does nothing on a site until you turn it on there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I found a bug or have an idea.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Please open an issue. Contributions are welcome — the contributing guide gets you set up in a few minutes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,20 +129,21 @@
       <a href="#demo">Demo</a>
       <a href="#modes">Modes</a>
       <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/netanelben/softy-sound-extension">GitHub</a>
     </div>
   </nav>
 
   <header class="hero">
     <div class="hero-text">
-      <p class="eyebrow">Free Chrome extension · open source</p>
+      <p class="eyebrow">Free on the Chrome Web Store · open source</p>
       <h1>Harsh audio,<br><span>made easy on the ears.</span></h1>
       <p class="lead">
         Tinny voices, piercing highs, sudden loud jumps that crackle. Softy Sound smooths the
         audio of YouTube and other sites as it plays — pick one of three modes and relax.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/netanelben/softy-sound-extension/releases/latest/download/softy-sound.zip">Download for Chrome</a>
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn" rel="noopener">Add to Chrome — it's free</a>
         <a class="btn" href="#demo">Hear the difference</a>
       </div>
       <p class="fine">Works on YouTube, Vimeo, podcasts and most sites with video or audio. No account, no tracking.</p>
@@ -156,18 +255,19 @@
     <section id="install" class="install">
       <div class="section-head">
         <h2>Install in a minute</h2>
-        <p>Softy Sound isn't in the Chrome Web Store yet, so you add it in developer mode. It's safe and you can remove it any time.</p>
+        <p>Softy Sound is free on the Chrome Web Store, reviewed by Google.</p>
       </div>
       <ol class="steps">
-        <li><b>Download</b> <a href="https://github.com/netanelben/softy-sound-extension/releases/latest/download/softy-sound.zip">softy-sound.zip</a> and unzip it.</li>
-        <li>Open <code>chrome://extensions</code> and switch on <b>Developer mode</b> (top right).</li>
-        <li>Click <b>Load unpacked</b> and choose the unzipped <code>softy-sound</code> folder.</li>
-        <li>Pin Softy Sound from the puzzle-piece menu, open a video, and pick a mode. Tabs that were already open need a reload.</li>
+        <li>Open <a href="https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn" rel="noopener"><b>Softy Sound on the Chrome Web Store</b></a> and click <b>Add to Chrome</b>.</li>
+        <li>Pin it from the puzzle-piece menu so it's one click away.</li>
+        <li>Open a video, click the Softy Sound icon and pick a mode. Tabs that were already open need a reload.</li>
       </ol>
-      <p class="also">Works in Chrome and other Chromium browsers (Edge, Brave, Arc, Opera).</p>
+      <p class="cta center"><a class="btn primary" href="https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn" rel="noopener">Get Softy Sound from the Chrome Web Store</a></p>
+      <p class="also">Works in Chrome and other Chromium browsers (Edge, Brave, Opera).
+        Prefer to install by hand? <a href="https://github.com/netanelben/softy-sound-extension/releases/latest/download/softy-sound.zip">Download the zip</a> and load it from <code>chrome://extensions</code> in developer mode.</p>
     </section>
 
-    <section class="faq">
+    <section id="faq" class="faq">
       <div class="section-head"><h2>Questions</h2></div>
       <details>
         <summary>Can it fix audio that is already distorted?</summary>
@@ -193,7 +293,7 @@
   </main>
 
   <footer class="foot">
-    <p><img src="icons/icon32.png" alt="" width="20" height="20"> Softy Sound · MIT licensed · <a href="https://github.com/netanelben/softy-sound-extension">Source on GitHub</a> · <a href="privacy.html">Privacy</a></p>
+    <p><img src="icons/icon32.png" alt="" width="20" height="20"> Softy Sound · <a href="https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn" rel="noopener">Chrome Web Store</a> · MIT licensed · <a href="https://github.com/netanelben/softy-sound-extension">Source on GitHub</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 
   <script src="presets.js"></script>

@@ -8,11 +8,13 @@
 
 A free, open-source Chrome extension that makes tinny, piercing or uneven audio on YouTube and other sites softer and comfortable to hear.
 
+**[Add to Chrome](https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn)** ·
 [Website & live demo](https://netanelben.github.io/softy-sound-extension/) ·
-[Download](https://github.com/netanelben/softy-sound-extension/releases/latest/download/softy-sound.zip) ·
 [Report a bug](https://github.com/netanelben/softy-sound-extension/issues/new/choose) ·
 [Contribute](CONTRIBUTING.md)
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/fpikeddbbfkmappeaolfdioinnhfdmkn?label=Chrome%20Web%20Store&color=e07a87)](https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn)
+[![Users](https://img.shields.io/chrome-web-store/users/fpikeddbbfkmappeaolfdioinnhfdmkn?color=e07a87)](https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn)
 [![CI](https://github.com/netanelben/softy-sound-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/netanelben/softy-sound-extension/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/netanelben/softy-sound-extension?color=e07a87)](https://github.com/netanelben/softy-sound-extension/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7266c9)](LICENSE)
@@ -48,14 +50,18 @@ A lot of online audio is hard to listen to: shrill voices, hissy highs, over-com
 
 ## Install
 
-Softy Sound isn't in the Chrome Web Store yet. Installing it yourself takes a minute:
+**[Get Softy Sound from the Chrome Web Store](https://chromewebstore.google.com/detail/softy-sound/fpikeddbbfkmappeaolfdioinnhfdmkn)** and click **Add to Chrome**. Then pin it from the puzzle-piece menu, open a video, and pick a mode.
+
+Tabs that were already open need a reload. Works in Chrome and other Chromium browsers (Edge, Brave, Opera).
+
+<details>
+<summary>Install by hand instead (developer mode)</summary>
 
 1. Download **[softy-sound.zip](https://github.com/netanelben/softy-sound-extension/releases/latest/download/softy-sound.zip)** and unzip it.
 2. Open `chrome://extensions` and switch on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped `softy-sound` folder.
-4. Pin Softy Sound from the puzzle-piece menu, open a video, and pick a mode.
 
-Tabs that were already open need a reload. Works in Chrome and other Chromium browsers (Edge, Brave, Arc, Opera).
+</details>
 
 ## Where it works
 

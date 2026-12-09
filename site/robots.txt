@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://netanelben.github.io/softy-sound-extension/sitemap.xml
